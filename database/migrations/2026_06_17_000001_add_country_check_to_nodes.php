@@ -10,14 +10,19 @@ return new class extends Migration
 
     public function up(): void
     {
-        // Data residency garantita a livello di DB: nemmeno una query SQL
-        // grezza può inserire un nodo fuori dall'UE. Difesa in profondità,
-        // oltre alla validazione applicativa (NodeRequest).
-        DB::statement("ALTER TABLE nodes ADD CONSTRAINT nodes_country_eu CHECK (country_code IN ({$this->euList}))");
+        // Data residency a livello di DB: nemmeno una query grezza può inserire
+        // un nodo fuori UE. Difesa in profondità oltre alla validazione (NodeRequest).
+        // ponytail: SQLite non supporta ADD CONSTRAINT via ALTER → lì il presidio
+        // è solo la validazione applicativa. Su Postgres (produzione) il vincolo c'è.
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement("ALTER TABLE nodes ADD CONSTRAINT nodes_country_eu CHECK (country_code IN ({$this->euList}))");
+        }
     }
 
     public function down(): void
     {
-        DB::statement('ALTER TABLE nodes DROP CONSTRAINT IF EXISTS nodes_country_eu');
+        if (DB::getDriverName() === 'pgsql') {
+            DB::statement('ALTER TABLE nodes DROP CONSTRAINT IF EXISTS nodes_country_eu');
+        }
     }
 };
