@@ -6,59 +6,45 @@
         @method('PUT')
     @endif
 
-    <div class="field">
-        <label for="name">Nome *</label>
+    <x-field label="Nome *" for="name" :error="$errors->first('name')">
         <input type="text" id="name" name="name" value="{{ old('name', $node->name) }}" required>
-        @error('name') <div class="error">{{ $message }}</div> @enderror
-    </div>
+    </x-field>
 
-    <div class="field">
-        <label for="provider">Provider</label>
+    <x-field label="Provider" for="provider" :error="$errors->first('provider')">
         <input type="text" id="provider" name="provider" value="{{ old('provider', $node->provider) }}">
-        @error('provider') <div class="error">{{ $message }}</div> @enderror
-    </div>
+    </x-field>
 
-    <div class="field">
-        <label for="country_code">Paese (UE) *</label>
-        <select id="country_code" name="country_code" required style="width:100%;padding:.5rem;border:1px solid #cfe6cf;border-radius:6px;font-size:1rem;">
+    <x-field label="Paese (UE) *" for="country_code" :error="$errors->first('country_code')">
+        <select id="country_code" name="country_code" required>
             <option value="">— seleziona —</option>
             @foreach (\App\Models\Node::EU_COUNTRIES as $code)
                 <option value="{{ $code }}" @selected(old('country_code', $node->country_code) === $code)>{{ $code }}</option>
             @endforeach
         </select>
-        @error('country_code') <div class="error">{{ $message }}</div> @enderror
-    </div>
+    </x-field>
 
     <div class="grid2">
-        <div class="field">
-            <label for="latitude">Latitudine</label>
+        <x-field label="Latitudine" for="latitude" :error="$errors->first('latitude')">
             <input type="number" step="0.000001" id="latitude" name="latitude" value="{{ old('latitude', $node->latitude) }}">
-            @error('latitude') <div class="error">{{ $message }}</div> @enderror
-        </div>
-        <div class="field">
-            <label for="longitude">Longitudine</label>
+        </x-field>
+        <x-field label="Longitudine" for="longitude" :error="$errors->first('longitude')">
             <input type="number" step="0.000001" id="longitude" name="longitude" value="{{ old('longitude', $node->longitude) }}">
-            @error('longitude') <div class="error">{{ $message }}</div> @enderror
-        </div>
+        </x-field>
     </div>
 
     <div class="grid2">
-        <div class="field">
-            <label for="power_watts">Consumo (Watt)</label>
+        <x-field label="Consumo (Watt)" for="power_watts" :error="$errors->first('power_watts')">
             <input type="number" id="power_watts" name="power_watts" value="{{ old('power_watts', $node->power_watts) }}">
-            @error('power_watts') <div class="error">{{ $message }}</div> @enderror
-        </div>
-        <div class="field">
-            <label for="carbon_intensity">Intensità carbonio (gCO₂/kWh)</label>
+        </x-field>
+        <x-field label="Intensità carbonio (gCO₂/kWh)" for="carbon_intensity" :error="$errors->first('carbon_intensity')">
             <input type="number" step="0.01" id="carbon_intensity" name="carbon_intensity" value="{{ old('carbon_intensity', $node->carbon_intensity) }}">
-            @error('carbon_intensity') <div class="error">{{ $message }}</div> @enderror
-        </div>
+        </x-field>
     </div>
 
     <div class="field">
         <label><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $node->is_active ?? true))> Nodo attivo</label>
     </div>
 
-    <button type="submit" class="btn">Salva</button>
-    <a href="{{ route('nodes.index') }}" class="btn secondary">Annulla</a>
+    <x-button type="submit">Salva</x-button>
+    <x-button variant="secondary" :href="route('nodes.index')">Annulla</x-button>
 </form>

@@ -11,6 +11,6 @@
           onsubmit="return confirm('Eliminare definitivamente questo nodo e il suo storico?');">
         @csrf
         @method('DELETE')
-        <button type="submit" class="btn danger">Elimina nodo</button>
+        <x-button type="submit" variant="danger">Elimina nodo</x-button>
     </form>
 @endsection

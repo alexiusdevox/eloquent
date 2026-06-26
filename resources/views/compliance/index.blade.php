@@ -8,7 +8,6 @@
             header, .no-print { display: none !important; }
             main { margin: 0; }
         }
-        .seal { border: 2px solid var(--green); border-radius: 8px; padding: 1rem 1.5rem; background: var(--green-soft); }
     </style>
 @endpush
 
@@ -16,16 +15,16 @@
     <h1>Certificato di conformità — Data Residency UE</h1>
     <p class="muted">Generato il {{ $generatedAt->format('d/m/Y H:i') }} · GDPR / sovranità dei dati</p>
 
-    <div class="seal">
+    <x-callout>
         @if ($nonCompliant->isEmpty())
             ✅ <strong>Conforme.</strong> Tutti i {{ $compliant->count() }} nodi risiedono nell'Unione Europea.
         @else
             ⚠️ <strong>Non conforme.</strong> {{ $nonCompliant->count() }} nodo/i risiedono fuori dall'UE e vanno migrati o dismessi.
         @endif
-    </div>
+    </x-callout>
 
     <p class="no-print" style="margin-top:1rem;">
-        <button class="btn" onclick="window.print()">🖨️ Stampa / salva PDF</button>
+        <x-button onclick="window.print()">🖨️ Stampa / salva PDF</x-button>
     </p>
 
     @if ($nonCompliant->isNotEmpty())
@@ -47,7 +46,7 @@
             @forelse ($compliant as $node)
                 <tr>
                     <td>{{ $node->name }}</td>
-                    <td>{{ $node->country_code }} <span class="badge ok">UE ✓</span></td>
+                    <td>{{ $node->country_code }} <x-badge tone="eu">UE ✓</x-badge></td>
                     <td>{{ $node->provider ?? '—' }}</td>
                     <td>{{ $node->is_active ? 'Attivo' : 'Inattivo' }}</td>
                 </tr>

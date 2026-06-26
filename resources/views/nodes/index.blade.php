@@ -12,9 +12,9 @@
     <p class="muted">Impronta di carbonio &amp; sovranità dei dati UE</p>
 
     <div class="stats">
-        <div class="card"><div class="big">{{ $nodes->count() }}</div><div>Nodi</div></div>
-        <div class="card"><div class="big">{{ number_format($totalCo2PerHour, 0, ',', '.') }} g</div><div>CO₂ stimata / ora</div></div>
-        <div class="card"><div class="big">{{ $euCompliantCount }}/{{ $nodes->count() }}</div><div>Conformi UE</div></div>
+        <x-stat-card :value="$nodes->count()" label="Nodi" />
+        <x-stat-card :value="number_format($totalCo2PerHour, 0, ',', '.').' g'" label="CO₂ stimata / ora" />
+        <x-stat-card :value="$euCompliantCount.'/'.$nodes->count()" label="Conformi UE" />
     </div>
 
     <div id="map"></div>
@@ -34,11 +34,9 @@
                     <td>{{ $node->country_code }}</td>
                     <td>{{ $node->co2_per_hour !== null ? $node->co2_per_hour.' g' : '—' }}</td>
                     <td>
-                        @if ($node->is_eu_compliant)
-                            <span class="badge ok">UE ✓</span>
-                        @else
-                            <span class="badge ko">Extra-UE ✗</span>
-                        @endif
+                        <x-badge :tone="$node->is_eu_compliant ? 'eu' : 'non-eu'">
+                            {{ $node->is_eu_compliant ? 'UE ✓' : 'Extra-UE ✗' }}
+                        </x-badge>
                     </td>
                     <td>{{ $node->is_active ? '🟢' : '⚪' }}</td>
                     <td><a href="{{ route('nodes.edit', $node) }}">Modifica</a></td>

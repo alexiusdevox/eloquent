@@ -6,18 +6,16 @@
     <p><a href="{{ route('nodes.index') }}">&larr; Tutti i nodi</a></p>
     <h1>
         {{ $node->name }}
-        @if ($node->is_eu_compliant)
-            <span class="badge ok">UE ✓</span>
-        @else
-            <span class="badge ko">Extra-UE ✗</span>
-        @endif
+        <x-badge :tone="$node->is_eu_compliant ? 'eu' : 'non-eu'">
+            {{ $node->is_eu_compliant ? 'UE ✓' : 'Extra-UE ✗' }}
+        </x-badge>
     </h1>
 
     <div class="stats">
-        <div class="card"><div class="big">{{ $node->country_code }}</div><div>Paese</div></div>
-        <div class="card"><div class="big">{{ $node->power_watts ?? '—' }} W</div><div>Consumo nominale</div></div>
-        <div class="card"><div class="big">{{ $node->carbon_intensity ?? '—' }}</div><div>gCO₂/kWh</div></div>
-        <div class="card"><div class="big">{{ $node->co2_per_hour ?? '—' }} g</div><div>CO₂ stimata / ora</div></div>
+        <x-stat-card :value="$node->country_code" label="Paese" />
+        <x-stat-card :value="($node->power_watts ?? '—').' W'" label="Consumo nominale" />
+        <x-stat-card :value="$node->carbon_intensity ?? '—'" label="gCO₂/kWh" />
+        <x-stat-card :value="($node->co2_per_hour ?? '—').' g'" label="CO₂ stimata / ora" />
     </div>
 
     <p>
