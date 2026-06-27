@@ -42,7 +42,10 @@
     </div>
 
     <div class="field">
-        <label><input type="checkbox" name="is_active" value="1" @checked(old('is_active', $node->is_active ?? true))> Nodo attivo</label>
+        <label class="toggle">
+            <input type="checkbox" name="is_active" value="1" @checked(old('is_active', $node->is_active ?? true))>
+            <span class="track"></span> Nodo attivo
+        </label>
     </div>
 
     <x-button type="submit">Salva</x-button>

@@ -44,36 +44,39 @@
         }
         h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
 
-        /* === Header === */
+        /* === Header: pillola fluttuante glass (globale) === */
         header {
-            background: rgba(5,97,46,.78);
-            backdrop-filter: blur(14px) saturate(1.5); -webkit-backdrop-filter: blur(14px) saturate(1.5);
-            color: #fff; padding: .9rem 2rem; display: flex; align-items: center; gap: 2rem;
-            position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 16px rgba(5,97,46,.18); border-bottom: 1px solid rgba(255,255,255,.12);
+            position: fixed; top: 1rem; left: 0; right: 0; margin: 0 auto; z-index: 1000;
+            width: calc(100% - 2rem); max-width: 1080px;
+            display: flex; align-items: center; gap: 2rem;
+            border-radius: 999px; border: 1px solid rgba(255,255,255,.6);
+            padding: .55rem .7rem .55rem 1.4rem;
+            background: rgba(255,255,255,.45);
+            backdrop-filter: blur(16px) saturate(1.7); -webkit-backdrop-filter: blur(16px) saturate(1.7);
+            box-shadow: 0 10px 34px rgba(20,60,90,.14), inset 0 1px 0 rgba(255,255,255,.85);
+            transition: background .3s ease, box-shadow .3s ease, padding .3s ease, max-width .35s cubic-bezier(.16,1,.3,1);
         }
-        header .brand { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; color: #fff; text-decoration: none; display: flex; align-items: center; gap: .5rem; }
+        header.scrolled { max-width: 880px; background: rgba(255,255,255,.62);
+            box-shadow: 0 8px 26px rgba(20,60,90,.2), inset 0 1px 0 rgba(255,255,255,.92); }
+        header .brand { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; letter-spacing: -.01em; color: var(--g-700); text-decoration: none; display: flex; align-items: center; gap: .5rem; }
         header .brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); }
         header nav { display: flex; gap: .35rem; margin-left: auto; flex-wrap: wrap; }
         header nav a {
-            color: rgba(255,255,255,.88); text-decoration: none; font-weight: 600; font-size: .92rem;
+            color: var(--g-700); text-decoration: none; font-weight: 600; font-size: .92rem;
             padding: .45rem .8rem; border-radius: 999px; transition: background .15s, color .15s;
         }
-        header nav a:hover { background: rgba(255,255,255,.14); color: #fff; }
-        header nav a.active { background: rgba(255,255,255,.22); color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
-        header nav a.cta {
-            background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.35);
-            backdrop-filter: blur(8px) saturate(1.4); -webkit-backdrop-filter: blur(8px) saturate(1.4);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 2px 8px rgba(0,0,0,.12);
-        }
-        header nav a.cta:hover { background: var(--neon); color: var(--g-700); border-color: var(--neon); box-shadow: 0 0 14px rgba(13,255,120,.55); }
-        header .burger { display: none; margin-left: auto; cursor: pointer; font-size: 1.5rem; line-height: 1; color: #fff; padding: .25rem .55rem; border-radius: var(--radius-sm); user-select: none; }
-        header .burger:hover { background: rgba(255,255,255,.14); }
+        header nav a:hover { background: rgba(9,90,50,.10); color: var(--g-700); }
+        header nav a.active { background: rgba(9,90,50,.14); color: var(--g-700); }
+        header nav a.cta { background: rgba(9,179,85,.16); border: 1px solid rgba(9,90,50,.28); color: var(--g-700); }
+        header nav a.cta:hover { background: var(--neon); color: var(--g-700); border-color: var(--neon); }
+        header .burger { display: none; margin-left: auto; cursor: pointer; font-size: 1.5rem; line-height: 1; color: var(--g-700); padding: .25rem .55rem; border-radius: var(--radius-sm); user-select: none; }
+        header .burger:hover { background: rgba(9,90,50,.10); }
         header .burger::before { content: "☰"; }
         header .nav-toggle:checked ~ .burger::before { content: "✕"; }
         header .nav-toggle { display: none; }
 
         /* === Layout === */
-        main { max-width: 1320px; margin: 2.2rem auto; padding: 0 1.5rem; }
+        main { max-width: 1320px; margin: 0 auto; padding: 5rem 1.5rem 0; }
         h1 { color: var(--g-700); margin: 0 0 .25rem; font-size: 1.9rem; letter-spacing: -.02em; }
         h2 { color: var(--g-700); font-size: 1.25rem; margin-top: 2rem; }
         a { color: var(--g-600); }
@@ -136,7 +139,8 @@
         .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         @media (max-width: 760px) {
             .grid2 { grid-template-columns: 1fr; }
-            header { padding: .8rem 1rem; flex-wrap: wrap; column-gap: .8rem; row-gap: 0; }
+            header { width: calc(100% - 1.4rem); border-radius: 1.6rem; padding: .7rem .9rem; flex-wrap: wrap; column-gap: .8rem; row-gap: 0; }
+            header.scrolled { max-width: 1080px; }
             header .burger { display: block; }
             header nav {
                 display: flex; flex-direction: column; width: 100%; margin-left: 0; order: 3; gap: .25rem;
@@ -233,6 +237,16 @@
         </div>
     </footer>
 
+    <script>
+        // header pillola: si stringe allo scroll (globale)
+        (function () {
+            var h = document.querySelector('header');
+            if (!h) return;
+            var upd = function () { h.classList.toggle('scrolled', window.scrollY > 40); };
+            upd();
+            window.addEventListener('scroll', upd, { passive: true });
+        })();
+    </script>
     @stack('scripts')
 </body>
 </html>

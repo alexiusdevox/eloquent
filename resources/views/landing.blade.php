@@ -7,34 +7,12 @@
     /* su questa pagina lo sfondo è il cielo della hero, continuo fino al footer */
     body { background: #d8eefb; }
 
-    /* Header: barra fluttuante a pillola, centrata (glass) */
-    header {
-        position: fixed; top: 1rem; left: 0; right: 0; margin: 0 auto;
-        width: calc(100% - 2rem); max-width: 1080px;
-        border-radius: 999px; border: 1px solid rgba(255,255,255,.6);
-        padding: .55rem .7rem .55rem 1.4rem;
-        background: rgba(255,255,255,.45);
-        backdrop-filter: blur(16px) saturate(1.7); -webkit-backdrop-filter: blur(16px) saturate(1.7);
-        box-shadow: 0 10px 34px rgba(20,60,90,.14), inset 0 1px 0 rgba(255,255,255,.85);
-        transition: background .3s ease, box-shadow .3s ease, padding .3s ease, max-width .35s cubic-bezier(.16,1,.3,1);
-    }
-    header .brand { color: var(--g-700); }
-    header nav a { color: var(--g-700); transition: background .15s, color .15s; }
-    header nav a:hover { background: rgba(9,90,50,.10); color: var(--g-700); }
-    header nav a.active { background: rgba(9,90,50,.14); color: var(--g-700); }
-    header nav a.cta { background: rgba(9,179,85,.16); border: 1px solid rgba(9,90,50,.28); color: var(--g-700); box-shadow: none; }
-    header nav a.cta:hover { background: var(--neon); color: var(--g-700); border-color: var(--neon); }
-    header .burger { color: var(--g-700); }
-    /* allo scroll: la pillola si stringe e si fa più presente */
-    header.scrolled { max-width: 880px; background: rgba(255,255,255,.62);
-        box-shadow: 0 8px 26px rgba(20,60,90,.2), inset 0 1px 0 rgba(255,255,255,.92); }
-
     .hero {
         position: relative;
         min-height: 100vh; /* header ora è fixed/overlay → hero a tutto schermo */
         display: flex; align-items: center;
         background: #d8eefb; /* cielo azzurrino */
-        width: 100vw; margin: -2.2rem 0 0 calc(50% - 50vw); /* annulla il margin-top di main */
+        width: 100vw; margin: -5rem 0 0 calc(50% - 50vw); /* annulla il padding-top di main */
     }
     .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center; width: 100%; max-width: 1320px; margin: 0 auto; padding: 0 1.5rem; }
     .hero-inner { max-width: 620px; }
@@ -316,11 +294,20 @@
     .step h3 { margin: 0 0 .4rem; color: var(--g-700); font-size: 1.2rem; }
     .step p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.5; }
 
-    .faq { max-width: 760px; margin: 0 auto; interpolate-size: allow-keywords; }
-    .faq details { background: none; border: none; border-bottom: 1px solid var(--border); border-radius: 0;
-        box-shadow: none; padding: 0; margin: 0; }
+    .faq { max-width: 760px; margin: 0 auto; interpolate-size: allow-keywords;
+        display: flex; flex-direction: column; gap: 1rem; }
+    /* ogni domanda è una card liquid glass */
+    .faq details { border-radius: var(--radius); padding: 0 1.5rem;
+        background: linear-gradient(135deg, rgba(255,255,255,.5), rgba(255,255,255,.18));
+        backdrop-filter: blur(16px) saturate(1.8); -webkit-backdrop-filter: blur(16px) saturate(1.8);
+        border: 1px solid rgba(255,255,255,.6);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 30px rgba(20,60,90,.12);
+        transition: background .25s ease, box-shadow .25s ease, transform .25s ease; }
+    .faq details:hover { transform: translateY(-2px);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,1), 0 16px 38px rgba(20,60,90,.18); }
+    .faq details[open] { background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.26)); }
     .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-        font-size: 1.2rem; font-weight: 600; color: var(--ink); padding: 1.6rem 0; transition: color .15s; }
+        font-size: 1.2rem; font-weight: 600; color: var(--ink); padding: 1.4rem 0; transition: color .15s; }
     .faq summary:hover { color: var(--g-600); }
     .faq summary::-webkit-details-marker { display: none; }
     /* "+" che ruota in "×" all'apertura */
@@ -334,7 +321,7 @@
         transition-behavior: allow-discrete;
     }
     .faq details[open]::details-content { height: auto; opacity: 1; }
-    .faq p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.5rem; max-width: 62ch; }
+    .faq p { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin: 0 0 1.4rem; max-width: 62ch; }
 
     .cta-band { background: none; border: none; box-shadow: none; border-radius: 0; color: var(--ink);
         text-align: center; margin: 6rem auto 0; max-width: none;
@@ -432,11 +419,6 @@
         /* hero full height anche su mobile, con spazio in cima per la header fixed */
         .hero { min-height: 100vh; align-items: center; padding: 5.5rem 0 2rem; }
         .hero h1 { font-size: 2.1rem; }
-        .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
-        /* header mobile: barra arrotondata (non pillola piena, così il menu aperto sta bene) */
-        header { width: calc(100% - 1.4rem); border-radius: 1.6rem; padding: .7rem .9rem; }
-        header.scrolled { max-width: 1080px; }
-        header .nav-toggle:checked ~ nav { margin-top: .5rem; }
         .hero-grid { grid-template-columns: 1fr; gap: 2rem; }
         .features, .steps, .stat-row { grid-template-columns: 1fr; }
         .band .stat-row > div { border-left: none; border-top: 1px solid var(--border); padding: 1.3rem 0 0; }
@@ -756,14 +738,6 @@
     </section>
 
     <script>
-        (function () {
-            var h = document.querySelector('header');
-            if (!h) return;
-            var upd = function () { h.classList.toggle('scrolled', window.scrollY > 40); };
-            upd();
-            window.addEventListener('scroll', upd, { passive: true });
-        })();
-
         // sole: la percentuale conta da 0 a 100 al caricamento
         (function () {
             var el = document.querySelector('.sun-stat strong');

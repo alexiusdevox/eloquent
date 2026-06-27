@@ -14,6 +14,7 @@ return new class extends Migration
         // un nodo fuori UE. Difesa in profondità oltre alla validazione (NodeRequest).
         // ponytail: SQLite non supporta ADD CONSTRAINT via ALTER → lì il presidio
         // è solo la validazione applicativa. Su Postgres (produzione) il vincolo c'è.
+        // upgrade: se SQLite diventa target di produzione, replica il CHECK via trigger SQLite.
         if (DB::getDriverName() === 'pgsql') {
             DB::statement("ALTER TABLE nodes ADD CONSTRAINT nodes_country_eu CHECK (country_code IN ({$this->euList}))");
         }

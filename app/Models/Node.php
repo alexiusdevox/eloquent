@@ -62,10 +62,38 @@ class Node extends Model
         );
     }
 
+    /** Bandiera emoji del paese (regional indicators): $node->flag */
+    protected function flag(): Attribute
+    {
+        return Attribute::get(fn (): string => preg_replace_callback(
+            '/[A-Z]/',
+            fn ($m) => mb_chr(127397 + mb_ord($m[0])),
+            strtoupper((string) $this->country_code),
+        ));
+    }
+
+    /** Colore blu→rosso per l'intensità (eco della heatmap): $node->intensity_color */
+    protected function intensityColor(): Attribute
+    {
+        return Attribute::get(function (): string {
+            $v = $this->carbon_intensity;
+            if ($v === null) {
+                return '#cbd5e1';
+            }
+            $t = max(0, min(1, $v / 700));
+            $l = fn ($a, $b) => (int) round($a + ($b - $a) * $t);
+
+            return "rgb({$l(37,220)},{$l(99,38)},{$l(235,38)})";
+        });
+    }
+
     /**
      * Emissioni stimate in grammi di CO2 all'ora.
      *   gCO2/h = (Watt / 1000) * (gCO2/kWh)
      * Valore derivato, non salvato a DB: $node->co2_per_hour
+     *
+     * Usa carbon_intensity: il controller può sovrascriverlo in memoria col valore
+     * live (vedi App\Support\CarbonIntensity), così qui l'accessor resta senza I/O.
      */
     protected function co2PerHour(): Attribute
     {

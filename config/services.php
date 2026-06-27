@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // Intensità di carbonio live (Electricity Maps v3 API).
+    // Token gratis (personal) su https://portal.electricitymaps.com/
+    'electricitymaps' => [
+        'token' => env('ELECTRICITY_MAPS_TOKEN'),
+    ],
+
 ];
